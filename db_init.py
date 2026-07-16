@@ -1,5 +1,4 @@
 import psycopg2
-import os
 import sys
 
 # Конфигурация подключения (используйте учетную запись суперадмина для создания таблиц)
@@ -13,7 +12,6 @@ DB_CONFIG = {
 }
 
 SCHEMA_FILE = "database/clinic_schema.sql"
-EXAMPLES_FILE = "database/clinic_examples.sql"
 
 
 def run_sql_file(conn, filepath):
@@ -47,10 +45,6 @@ def main():
 
     try:
         run_sql_file(conn, SCHEMA_FILE)
-        if os.path.exists(EXAMPLES_FILE):
-            run_sql_file(conn, EXAMPLES_FILE)
-        else:
-            print(f"Файл с примерами {EXAMPLES_FILE} не найден, пропускаем.")
         print("Развёртывание базы данных завершено.")
     except Exception as e:
         print(f"[Ошибка] Не удалось инициализировать базу данных: {e}")

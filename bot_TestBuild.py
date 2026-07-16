@@ -3,7 +3,7 @@ import psycopg2
 import ollama
 import json
 import os
-from datetime import datetime, date
+from datetime import date
 
 # Конфигурация подключения к PostgreSQL (берем из окружения Docker)
 DB_CONFIG = {
