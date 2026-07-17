@@ -4,14 +4,15 @@ import sys
 # Конфигурация подключения (используйте учетную запись суперадмина для создания таблиц)
 DB_CONFIG = {
     "host": "127.0.0.1",
-    "database": "clinic_bot_db",
+    "database": "clinic",
     "user": "postgres",
-    "password": "123",
-    "port": "5432",
+    "password": "postgres",
+    "port": "5435",
     "sslmode": "disable"
 }
 
-SCHEMA_FILE = "database/clinic_schema.sql"
+SCHEMA_FILE = "../database/init_schema.sql"
+TEST_DATA_FILE = "../database/init_schema.sql"
 
 
 def run_sql_file(conn, filepath):
@@ -46,6 +47,8 @@ def main():
     try:
         run_sql_file(conn, SCHEMA_FILE)
         print("Развёртывание базы данных завершено.")
+        run_sql_file(conn, TEST_DATA_FILE)
+        print("Успешное заполнение БД тестовыми данными.")
     except Exception as e:
         print(f"[Ошибка] Не удалось инициализировать базу данных: {e}")
     finally:

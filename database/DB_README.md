@@ -4,8 +4,8 @@
 
 ## Файлы
 
-- `clinic_schema.sql` — полный DDL: расширения, схема, ENUM, таблицы, ограничения, индексы, триггеры, функции, роли и права. Запускать под привилегированной ролью (она станет владельцем `SECURITY DEFINER`-функции записи).
-- `clinic_examples.sql` — примеры запросов по всем 6 сценариям + безопасная запись + настройка логин-учёток.
+- `init_schema.sql` — полный DDL: расширения, схема, ENUM, таблицы, ограничения, индексы, триггеры, функции, роли и права. Запускать под привилегированной ролью (она станет владельцем `SECURITY DEFINER`-функции записи).
+- `init_data.sql` — примеры запросов по всем 6 сценариям + безопасная запись + настройка логин-учёток.
 
 ## 1. Архитектура (кратко)
 
@@ -101,9 +101,9 @@ specialties ─┬─< doctor_specialties >─┬─ doctors
 
 ```bash
 createdb clinic
-psql -d clinic -v ON_ERROR_STOP=1 -f clinic_schema.sql
+psql -d clinic -v ON_ERROR_STOP=1 -f init_schema.sql
 # примеры/сценарии:
-psql -d clinic -f clinic_examples.sql
+psql -d clinic -f init_data.sql
 ```
 
 Схема применяется идемпотентно в части ролей и типов (`IF NOT EXISTS` / перехват `duplicate_object`); таблицы создаются с нуля.
